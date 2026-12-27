@@ -78,6 +78,7 @@
 
   
 <link rel="stylesheet" href="/css/reading.css">
+<link rel="stylesheet" href="/css/tag-stats.css">
 
 
 
@@ -293,6 +294,17 @@
               <div class="markdown-body">
                 
     
+    
+      <div class="reading-meta">
+        
+          <div class="reading-status" role="group" aria-label="笔记状态">
+            <span>🔍 精读</span>
+          </div>
+        
+        
+      </div>
+    
+    
       
       
         <details class="mobile-toc">
@@ -301,18 +313,21 @@
         </details>
       
     
-  
+    
                 <p>Agent
 在长会话中不断积累指令、工具调用和执行结果，每一轮都要重新携带这些历史。压缩能减少输入长度，但修改已经缓存的前缀，也可能让后续内容重新计算。<strong>上下文更短，并不必然意味着任务总费用更低。</strong></p>
 <p>TokenPilot
 把文本压缩和前缀缓存放在一起考虑：新内容进入上下文时先清洗，运行过程中再按任务状态批量逐出历史片段。它关注的是删什么、何时删，以及删完之后还能复用多少缓存。</p>
+<p>想对照其他上下文管理方法，可以从 <a
+href="/2026/08/12/Agent%20Token%20Efficiency2/#tokenpilot-cache-efficient-context-management-for-llm-agents">Agent
+效率（二）的 TokenPilot 小节</a> 接着看。</p>
 <p>论文：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.17016v2">TokenPilot:
 Cache-Efficient Context Management for LLM Agents，arXiv v2</a> · <a
 target="_blank" rel="noopener" href="https://github.com/zjunlp/LightRSI">项目仓库 LightRSI</a></p>
 <h2
 id="一前缀缓存改变了压缩的成本账">一、前缀缓存改变了压缩的成本账</h2>
 <p>前缀缓存允许后续请求复用之前已经计算过的相同输入前缀。如果每轮主要在历史末尾追加内容，就有机会复用大段旧前缀；如果改写了靠前的片段，后面原本相同的内容也可能失去这次复用机会。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260923151737709.png" srcset="/img/loading.gif" lazyload class="" title="上下文裁剪对前缀缓存复用的影响" alt="上下文裁剪对前缀缓存复用的影响">
+<img width="1419" height="835" style="--post-image-ratio:1419/835;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260923151737709.png" srcset="/img/loading.gif" lazyload class="" title="上下文裁剪对前缀缓存复用的影响" alt="上下文裁剪对前缀缓存复用的影响">
 <p>因此，比较上下文管理方法时，需要把命中缓存和未命中缓存的输入分开计数。按论文使用的计费口径：</p>
 <table>
 <thead>
@@ -355,7 +370,7 @@ N_{\mathrm{equal}}=N_{\mathrm{miss}}+\alpha N_{\mathrm{hit}},\qquad
 id="二输入时清洗减少后续反复携带的负担">二、输入时清洗，减少后续反复携带的负担</h2>
 <p>TokenPilot 的全局摄入感知压缩（Ingestion-Aware
 Compaction）发生在新消息进入上下文的边界。提前处理新内容，可以让后续轮次复用处理后的稳定布局。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260828154620415.png" srcset="/img/loading.gif" lazyload class="" title="TokenPilot 的输入清洗与生命周期逐出流程" alt="TokenPilot 的输入清洗与生命周期逐出流程">
+<img width="1744" height="783" style="--post-image-ratio:1744/783;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260828154620415.png" srcset="/img/loading.gif" lazyload class="" title="TokenPilot 的输入清洗与生命周期逐出流程" alt="TokenPilot 的输入清洗与生命周期逐出流程">
 <p>这一部分有三项主要操作：</p>
 <ul>
 <li><strong>前缀稳定化</strong>：规范化时间、路径等易变字段，并调整工具定义的布局，减少跨轮次、跨任务的前缀变化。</li>
@@ -365,18 +380,18 @@ Compaction）发生在新消息进入上下文的边界。提前处理新内容�
 </ul>
 <p>恢复入口很关键。若压缩丢掉了执行所需的信息，Agent
 可能重新调用工具、分段读取文件，追加更多历史。论文的消融实验显示，关闭恢复机制后，得分下降，费用反而上升。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260828152050133.png" srcset="/img/loading.gif" lazyload class="" title="TokenPilot 对信息保留价值与推理成本的权衡" alt="TokenPilot 对信息保留价值与推理成本的权衡">
+<img width="1148" height="1674" style="--post-image-ratio:1148/1674;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260828152050133.png" srcset="/img/loading.gif" lazyload class="" title="TokenPilot 对信息保留价值与推理成本的权衡" alt="TokenPilot 对信息保留价值与推理成本的权衡">
 <h2
 id="三按任务生命周期批量逐出历史">三、按任务生命周期批量逐出历史</h2>
 <p>输入清洗控制新增内容，生命周期感知逐出（Lifecycle-Aware
 Eviction）则处理已经积累的历史。TokenPilot 为任务片段维护三个状态：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">active：任务仍在执行<br>  ↓ 出现明确的完成证据<br>completed：任务已完成，但相关信息可能继续被使用<br>  ↓ 没有剩余的信息使用价值<br>evictable：可以逐出活动上下文<br></code></pre></td></tr></table></figure>
 <p>任务完成和信息失去价值之间，存在一个缓冲区。例如，前一个任务处理过的会议记录，可能仍被下一个任务用于撰写报告。若在交付后立即删除相关上下文，后续任务又要重新寻找原文。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260901235840140.png" srcset="/img/loading.gif" lazyload class="" title="残余效用机制：左侧立即删除，右侧保留后续仍需使用的片段" alt="残余效用机制：左侧立即删除，右侧保留后续仍需使用的片段">
+<img width="1152" height="1361" style="--post-image-ratio:1152/1361;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260901235840140.png" srcset="/img/loading.gif" lazyload class="" title="残余效用机制：左侧立即删除，右侧保留后续仍需使用的片段" alt="残余效用机制：左侧立即删除，右侧保留后续仍需使用的片段">
 <p>状态估计也会产生费用和布局变化。论文采用 Qwen3.5-35B-A3B
 作为估计器，按固定批次触发；综合其测试中的任务得分、输入规模和调用开销，批次间隔
 <span class="math inline">\(B=3\)</span> 的取舍最好。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260901111244987.png" srcset="/img/loading.gif" lazyload class="" title="不同逐出间隔下的缓存命中、未命中与等效输入量" alt="不同逐出间隔下的缓存命中、未命中与等效输入量">
+<img width="1275" height="987" style="--post-image-ratio:1275/987;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260901111244987.png" srcset="/img/loading.gif" lazyload class="" title="不同逐出间隔下的缓存命中、未命中与等效输入量" alt="不同逐出间隔下的缓存命中、未命中与等效输入量">
 <p>频繁逐出会反复改动前缀；完全不逐出又会持续携带旧历史。批量处理的作用，就是在这两项成本之间选择提交时机。</p>
 <h2 id="四论文报告的实验结果">四、论文报告的实验结果</h2>
 <p>论文使用 GPT-5.4-mini 作为主 Agent，在 PinchBench 和 Claw-Eval
@@ -387,14 +402,14 @@ General 上测试。前者包含 11 类、123 个任务，后者包含 11 类、
 <li><strong>Continuous</strong>：多个任务在同一会话中连续执行，主实验按同类任务组织会话。</li>
 </ul>
 <p>本节图表来自论文实验。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830163135131.png" srcset="/img/loading.gif" lazyload class="" title="PinchBench 上各方法的任务得分、Token 用量与费用" alt="PinchBench 上各方法的任务得分、Token 用量与费用">
+<img width="1841" height="1229" style="--post-image-ratio:1841/1229;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830163135131.png" srcset="/img/loading.gif" lazyload class="" title="PinchBench 上各方法的任务得分、Token 用量与费用" alt="PinchBench 上各方法的任务得分、Token 用量与费用">
 <p>在 PinchBench 的对比中，MemoBrain 的费用已比较接近
 TokenPilot；论文报告的 TokenPilot
 在连续模式下仍有更低的总费用。读这组结果时，需要同时看任务得分，以及缓存命中和未命中输入分别减少了多少。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830172933015.png" srcset="/img/loading.gif" lazyload class="" title="Claw-Eval 上各方法的任务得分、Token 用量与费用" alt="Claw-Eval 上各方法的任务得分、Token 用量与费用">
+<img width="1875" height="1242" style="--post-image-ratio:1875/1242;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830172933015.png" srcset="/img/loading.gif" lazyload class="" title="Claw-Eval 上各方法的任务得分、Token 用量与费用" alt="Claw-Eval 上各方法的任务得分、Token 用量与费用">
 <p>Claw-Eval 中，Keep-Last-N
 是费用最接近的基线之一。固定窗口实现简单，但历史窗口移动会影响任务信息和前缀复用，这也是它与生命周期逐出值得对照的地方。</p>
-<img src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830172814021.png" srcset="/img/loading.gif" lazyload class="" title="连续会话中的上下文与 Token 变化" alt="连续会话中的上下文与 Token 变化">
+<img width="1283" height="719" style="--post-image-ratio:1283/719;" src="/2026/09/23/%E6%B7%B1%E5%85%A5TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/image-20260830172814021.png" srcset="/img/loading.gif" lazyload class="" title="连续会话中的上下文与 Token 变化" alt="连续会话中的上下文与 Token 变化">
 <p>连续任务的组织方式也影响结果。会议分析这类任务边界较明确，旧片段可以在后续不再需要时逐出，使活动上下文维持在较稳定的范围内。</p>
 <h2 id="局限与适用条件">局限与适用条件</h2>
 <ul>
@@ -794,6 +809,10 @@ TokenPilot；论文报告的 TokenPilot
   <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
 
 
+
+
+  
+<script src="/js/reading.js"></script>
 
 
 

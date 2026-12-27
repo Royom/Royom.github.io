@@ -74,6 +74,7 @@
 
   
 <link rel="stylesheet" href="/css/reading.css">
+<link rel="stylesheet" href="/css/tag-stats.css">
 
 
 
@@ -289,6 +290,17 @@
               <div class="markdown-body">
                 
     
+    
+      <div class="reading-meta">
+        
+          <div class="reading-status" role="group" aria-label="笔记状态">
+            <span>🔍 精读</span>
+          </div>
+        
+        
+      </div>
+    
+    
       
       
         <details class="mobile-toc">
@@ -298,7 +310,7 @@
         </details>
       
     
-  
+    
                 <p>论文原址：<a
 target="_blank" rel="noopener" href="https://arxiv.org/abs/2312.06968">多模态大语言模型的幻觉增强对比学习</a></p>
 <h2 id="why-研究背景动机贡献">1. [Why] 研究背景、动机、贡献</h2>
@@ -312,7 +324,7 @@ GPT-4
 生成幻觉图像说明。与原始图像标题相比，这些幻觉文本包含部分对象属性错误或引入额外的不存在的信息。如图1
 (b) 所示，将 HACL 引入 LLaVA
 迫使视觉表示更接近文本表示，并使正确的文本表示和幻觉的文本表示更容易区分。这种有效的排列有助于防止幻觉的产生。</p>
-<img src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830024535770.png" srcset="/img/loading.gif" lazyload class="" title="视觉与文本表示的模态差距及幻觉表示" alt="视觉与文本表示的模态差距及幻觉表示">
+<img width="1086" height="1061" style="--post-image-ratio:1086/1061;" src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830024535770.png" srcset="/img/loading.gif" lazyload class="" title="视觉与文本表示的模态差距及幻觉表示" alt="视觉与文本表示的模态差距及幻觉表示">
 <p>贡献：</p>
 <ol type="1">
 <li>强调视觉和文本表示之间存在显著的跨模式语义差距，以及 MLLM
@@ -355,7 +367,7 @@ target="_blank" rel="noopener" href="https://arxiv.org/html/2312.06968v4#bib.bib
 </ol>
 <h2 id="what-提出的新方法">2. [What] 提出的新方法</h2>
 <p>在下面的小节中，我们首先介绍如何在训练过程中结合<strong>跨模态对比学习</strong>。接下来，我们描述如何<strong>通过额外生成的幻觉说明文字来促进对比学习</strong>。最后，我们介绍幻觉增强对比学习<strong>训练范式</strong>。</p>
-<img src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830031823445.png" srcset="/img/loading.gif" lazyload class="" title="HACL 的跨模态对比学习框架" alt="HACL 的跨模态对比学习框架">
+<img width="974" height="700" style="--post-image-ratio:974/700;" src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830031823445.png" srcset="/img/loading.gif" lazyload class="" title="HACL 的跨模态对比学习框架" alt="HACL 的跨模态对比学习框架">
 <h3 id="跨模态对比学习">2.1 跨模态对比学习</h3>
 <p>如图2(a)所示，该方法可以应用于任何通过可学习接口将视觉信息映射或抽象到文本表示空间的
 MLLM。正式地我们假设 MLLM 由一个视觉编码器组成，表示为<span
@@ -424,9 +436,9 @@ i}f\left(\hat{e}_v^i,\hat{e}_t^k\right)}\right]&amp;\text{(5)}\end{aligned}
 <h2 id="how-实验评估方式">3. [How] 实验评估方式</h2>
 <p>使用 POPE评估流程的物体幻觉基准。
 “是”表示模型产生积极响应的可能性。</p>
-<img src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830114328441.png" srcset="/img/loading.gif" lazyload class="" title="HACL 在 POPE 上的评估结果" alt="HACL 在 POPE 上的评估结果">
+<img width="1241" height="753" style="--post-image-ratio:1241/753;" src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830114328441.png" srcset="/img/loading.gif" lazyload class="" title="HACL 在 POPE 上的评估结果" alt="HACL 在 POPE 上的评估结果">
 <p>消融研究：</p>
-<img src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830115600009.png" srcset="/img/loading.gif" lazyload class="" title="HACL 的消融实验结果" alt="HACL 的消融实验结果">
+<img width="1197" height="562" style="--post-image-ratio:1197/562;" src="/2024/08/29/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89%E5%A2%9E%E5%BC%BA%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/image-20240830115600009.png" srcset="/img/loading.gif" lazyload class="" title="HACL 的消融实验结果" alt="HACL 的消融实验结果">
 <blockquote>
 <p>与选择测试的模型有较大挂钩</p>
 </blockquote>
@@ -820,6 +832,10 @@ i}f\left(\hat{e}_v^i,\hat{e}_t^k\right)}\right]&amp;\text{(5)}\end{aligned}
   <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
 
 
+
+
+  
+<script src="/js/reading.js"></script>
 
 
 

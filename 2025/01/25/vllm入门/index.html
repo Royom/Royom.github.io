@@ -25,9 +25,11 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207103304260.png">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207105504507.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/VnDXQzNf28h86XrgCslRx0EBFHHbyt18F8ICtSl1yTmB6J72DcclI3TsIqtaw6NuZnyGGDAeVs9UhjHWyHOrqA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207122328371.png">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207135439795.png">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250210150655663.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/VnDXQzNf28h86XrgCslRx0EBFHHbyt18n2dft1duO7c50nt37F0icZ6YoPl78iciahVuiamOzDibG79jWeiaicVUpjrkw/640?wx_fmt=jpeg&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250205094850863.png">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250226170707722.png">
 <meta property="og:image" content="https://royom.github.io/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250227141723859.png">
@@ -78,6 +80,7 @@
 
   
 <link rel="stylesheet" href="/css/reading.css">
+<link rel="stylesheet" href="/css/tag-stats.css">
 
 
 
@@ -293,16 +296,32 @@
               <div class="markdown-body">
                 
     
+    
+      <div class="reading-meta">
+        
+          <div class="reading-status" role="group" aria-label="笔记状态">
+            <span>🧪 实践</span>
+          </div>
+        
+        
+          <nav class="reading-links" aria-label="重点段落">
+            <span>直达</span>
+            <a href="#%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%9A%84%E4%B8%80%E4%BA%9B%E6%BA%90%E4%BB%A3%E7%A0%81">源码笔记</a><a href="#offline">前缀缓存实验</a><a href="#powerinfer%E4%B8%8Evllm%E7%9A%84%E8%9E%8D%E5%90%88">PowerInfer</a>
+          </nav>
+        
+      </div>
+    
+    
       
       
         <details class="mobile-toc">
           <summary>本文目录</summary>
           <nav aria-label="本文目录"><ol class="mobile-toc-list"><li class="mobile-toc-list-item mobile-toc-list-level-2"><a class="mobile-toc-list-link" href="#%E8%B7%91%E4%BE%8B%E7%A8%8B"><span class="mobile-toc-list-text">1. 跑例程</span></a><ol class="mobile-toc-list-child"><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B"><span class="mobile-toc-list-text">1.1 官方例程</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E4%BE%8B%E7%A8%8B2"><span class="mobile-toc-list-text">1.2 例程2</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#vllm%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B"><span class="mobile-toc-list-text">1.3 vllm二次开发视频教程</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E7%BB%A7%E7%BB%AD%E7%9C%8B%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B%E5%92%8C%E5%AE%98%E6%96%B9%E6%96%87%E6%A1%A3"><span class="mobile-toc-list-text">1.4 继续看官方例程和官方文档</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%9A%84%E4%B8%80%E4%BA%9B%E6%BA%90%E4%BB%A3%E7%A0%81"><span class="mobile-toc-list-text">1.6 自己看的一些源代码</span></a></li></ol></li><li class="mobile-toc-list-item mobile-toc-list-level-2"><a class="mobile-toc-list-link" href="#%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84"><span class="mobile-toc-list-text">2. 目录结构</span></a><ol class="mobile-toc-list-child"><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#vllm"><span class="mobile-toc-list-text">2.1 vllm</span></a></li></ol></li><li class="mobile-toc-list-item mobile-toc-list-level-2"><a class="mobile-toc-list-link" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E8%B7%B5"><span class="mobile-toc-list-text">3. 动手实践</span></a><ol class="mobile-toc-list-child"><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E7%A6%BB%E7%BA%BF%E6%8E%A8%E7%90%86%E8%B0%83%E7%94%A8%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E4%BF%AE%E6%94%B9%E6%9C%80%E5%A4%A7token%E6%95%B0"><span class="mobile-toc-list-text">1.
-离线推理+调用本地模型+修改最大token数</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#%E5%A4%9A%E8%BD%AE%E5%AF%B9%E8%AF%9D"><span class="mobile-toc-list-text">2. 多轮对话</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#powerinfer%E4%B8%8Evllm%E7%9A%84%E8%9E%8D%E5%90%88"><span class="mobile-toc-list-text">3. PowerInfer与vllm的融合</span></a></li></ol></li></ol></nav>
+离线推理+调用本地模型+修改最大token数</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#offline"><span class="mobile-toc-list-text">2. 前缀缓存性能实验</span></a></li><li class="mobile-toc-list-item mobile-toc-list-level-3"><a class="mobile-toc-list-link" href="#powerinfer%E4%B8%8Evllm%E7%9A%84%E8%9E%8D%E5%90%88"><span class="mobile-toc-list-text">3. PowerInfer与vllm的融合</span></a></li></ol></li></ol></nav>
         </details>
       
     
-  
+    
                 <h2 id="跑例程">1. 跑例程</h2>
 <h3 id="官方例程">1.1 官方例程</h3>
 <p>对vllm、SamplingParams这两个库有个初步印象</p>
@@ -354,9 +373,9 @@ Models可以找到链接</p>
 <ol type="1">
 <li><p><strong>Architecture Overview</strong></p>
 <ol type="1">
-<li>关系：<img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207103304260.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 的架构与组件关系" alt="vLLM 的架构与组件关系"> <img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207105504507.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 架构中的类关系" alt="vLLM 架构中的类关系"></li>
+<li>关系：<img width="1020" height="796" style="--post-image-ratio:1020/796;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207103304260.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 的架构与组件关系" alt="vLLM 的架构与组件关系"> <img width="964" height="664" style="--post-image-ratio:964/664;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207105504507.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 架构中的类关系" alt="vLLM 架构中的类关系"></li>
 <li><figure>
-<img
+<img width="592" height="562" style="--post-image-ratio:592/562;"
 src="https://mmbiz.qpic.cn/mmbiz_png/VnDXQzNf28h86XrgCslRx0EBFHHbyt18F8ICtSl1yTmB6J72DcclI3TsIqtaw6NuZnyGGDAeVs9UhjHWyHOrqA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1" srcset="/img/loading.gif" lazyload
 alt="Worker、Model Runner 与 Model 的关系" referrerpolicy="no-referrer" />
 <figcaption aria-hidden="true">Worker、Model Runner 与 Model
@@ -403,7 +422,7 @@ Prefix Caching(in V1 Design Documents)</strong></a></p>
 <li><p>前缀缓存的实现是：<strong>KV cache manager</strong>.
 <code>class KVCacheBlock</code></p></li>
 <li><p>初始化KV Cache manager的时候就分配了所有KVCacheBlock</p></li>
-<li><p>Free block queue是空闲队列 <img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207122328371.png" srcset="/img/loading.gif" lazyload class="" title="前缀缓存的空闲块队列" alt="前缀缓存的空闲块队列"></p></li>
+<li><p>Free block queue是空闲队列 <img width="940" height="881" style="--post-image-ratio:940/881;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207122328371.png" srcset="/img/loading.gif" lazyload class="" title="前缀缓存的空闲块队列" alt="前缀缓存的空闲块队列"></p></li>
 <li><p>请注意：只缓存完整的块</p></li>
 <li><p>在<strong>vLLM
 v0</strong>版本中，当检测到<code>块3</code>是重复的时，它会释放块3并让Request
@@ -416,7 +435,7 @@ queue的时候顺序是8432），因为更不容易被复用（可以理解为�
 <li><p><strong>这里有个非常好的示例来帮助理解 Request Blocks, Cache
 Blocks, Block
 Pool(list)与它的两个指针。</strong>有多张图片，选择其中一张作为范例
-<img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207135439795.png" srcset="/img/loading.gif" lazyload class="" title="请求块、缓存块与 Block Pool 的关系" alt="请求块、缓存块与 Block Pool 的关系"> 一个块用满的时候就会被缓存
+<img width="1122" height="980" style="--post-image-ratio:1122/980;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250207135439795.png" srcset="/img/loading.gif" lazyload class="" title="请求块、缓存块与 Block Pool 的关系" alt="请求块、缓存块与 Block Pool 的关系"> 一个块用满的时候就会被缓存
 一旦没有请求正在使用，就会从Cache Blocks踢出去到Block
 Pool(list)，但是没有立即释放 请求申请块是从Block Pool(list)
 申请的，如果同一时间有其他请求相同前缀的块会复用，不会额外申请。
@@ -429,7 +448,7 @@ Pool(list)里申请块</p></li>
 <h4 id="其余博客">1.5 其余博客</h4>
 <h5 id="vllm源码解析2-调度器策略">1.5.1 <a
 target="_blank" rel="noopener" href="https://agijuejin.feishu.cn/wiki/XEncwa9s0iF3fjkODlacbdLhnLq">vllm源码解析2-调度器策略</a></h5>
-<img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250210150655663.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 的调度策略" alt="vLLM 的调度策略">
+<img width="1064" height="940" style="--post-image-ratio:1064/940;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250210150655663.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 的调度策略" alt="vLLM 的调度策略">
 <ul>
 <li><p><a
 target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/654910335">[猛猿：图解大模型计算加速系列：vLLM源码解析](https://zhuanlan.zhihu.com/p/691045737)</a>：有五篇，涵盖的内容非常广，对源码做了一个比较深入的解读，SequenceGroup,
@@ -485,7 +504,7 @@ LLMEngine</a></h5>
 target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=Mzk0ODY4MjU3MQ==&amp;mid=2247493266&amp;idx=3&amp;sn=4e4e28f60d7b29486ff798e9a63baa94&amp;chksm=c20953e3a73adb133b3400b6b4a77c53cbbffe052587dfb3ebcb57fa5180b77fbb2fd7aa7826#rd">一文详解vLLM架构</a></h5>
 <p>Scheduler结构</p>
 <figure>
-<img
+<img width="1080" height="1547" style="--post-image-ratio:1080/1547;"
 src="https://mmbiz.qpic.cn/mmbiz_jpg/VnDXQzNf28h86XrgCslRx0EBFHHbyt18n2dft1duO7c50nt37F0icZ6YoPl78iciahVuiamOzDibG79jWeiaicVUpjrkw/640?wx_fmt=jpeg&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1" srcset="/img/loading.gif" lazyload
 alt="vLLM 的整体架构" referrerpolicy="no-referrer" />
 <figcaption aria-hidden="true">vLLM 的整体架构</figcaption>
@@ -512,7 +531,7 @@ block queue,
 </ul>
 <h2 id="目录结构">2. 目录结构</h2>
 <p>一张解释初始化和推理的一个大致流程模块图</p>
-<img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250205094850863.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 源码目录结构" alt="vLLM 源码目录结构">
+<img width="1115" height="576" style="--post-image-ratio:1115/576;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250205094850863.png" srcset="/img/loading.gif" lazyload class="" title="vLLM 源码目录结构" alt="vLLM 源码目录结构">
 <h3 id="vllm">2.1 vllm</h3>
 <ul>
 <li>model_executor
@@ -544,8 +563,7 @@ special_tokens_map.json</strong></p></li>
 65536，虽然我在llm.py里面没有找到（其他的，但是它就是能运行），而且vllm
 serve也是这个参数</p></li>
 </ul>
-<h3 id="多轮对话">2. 多轮对话</h3>
-<h4 id="offline">2.1 offline</h4>
+<h3 id="offline">2. <span id="多轮对话">前缀缓存性能实验</span></h3>
 <ul>
 <li>Examples里面有个prefix_caching.py，指出LLM参数里要设置enable_prefix_caching=True</li>
 <li>Benchmark里面有个benchmark_prefix_caching.py，是官方用语测试的脚本，准备在这个上面改，必须指定模型，最好指定数据集（否则随机生成）</li>
@@ -646,8 +664,8 @@ target="_blank" rel="noopener" href="https://blog.csdn.net/daihaoguang/article/d
 <h4 id="实践">实践</h4>
 <p>基础知识内容：</p>
 <ul>
-<li><img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250226170707722.png" srcset="/img/loading.gif" lazyload class="" title="LLaMA 的模型结构" alt="LLaMA 的模型结构"></li>
-<li><img src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250227141723859.png" srcset="/img/loading.gif" lazyload class="" title="Attention 在 prefill 与 decode 阶段的 CUDA 算子" alt="Attention 在 prefill 与 decode 阶段的 CUDA 算子"></li>
+<li><img width="611" height="717" style="--post-image-ratio:611/717;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250226170707722.png" srcset="/img/loading.gif" lazyload class="" title="LLaMA 的模型结构" alt="LLaMA 的模型结构"></li>
+<li><img width="1409" height="714" style="--post-image-ratio:1409/714;" src="/2025/01/25/vllm%E5%85%A5%E9%97%A8/image-20250227141723859.png" srcset="/img/loading.gif" lazyload class="" title="Attention 在 prefill 与 decode 阶段的 CUDA 算子" alt="Attention 在 prefill 与 decode 阶段的 CUDA 算子"></li>
 <li><p><strong>input_tensor</strong> 的维度为[batch_size, seq_len,
 hidden_dim]，<strong>线性层 W_q, W_k, W_v</strong>的维度为 [hidden_dim,
 num_heads * head_dim]，这三个是正方形。矩阵乘法后得到的QKV矩阵再做
@@ -1105,6 +1123,10 @@ weight_utils.py 文件查看这个函数，可以看到它的处理。</li>
   <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
 
 
+
+
+  
+<script src="/js/reading.js"></script>
 
 
 

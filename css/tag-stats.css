@@ -1,0 +1,52 @@
+.tag-stats-total {
+  margin: 0 0 1rem;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.tagcloud a:has(.tag-stats-name) {
+  max-width: 100%;
+  padding: .75rem;
+  vertical-align: bottom;
+  overflow-wrap: anywhere;
+}
+
+.tag-stats-name {
+  color: color-mix(in srgb, currentColor 60%, var(--text-color));
+}
+
+.tag-stats-meta,
+.tag-stats-updated {
+  display: block;
+  color: var(--sec-text-color);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.tag-stats-meta {
+  margin-top: .25rem;
+}
+
+.tag-stats-updated {
+  margin-bottom: 0;
+}
+
+.tagcloud a:focus-visible {
+  outline: 2px solid var(--link-hover-color);
+  outline-offset: 2px;
+}
+
+.tagcloud a:is(:focus-visible, :hover) .tag-stats-name {
+  color: var(--link-hover-color);
+}
+
+@media (max-width: 575px) {
+  .tagcloud:has(.tag-stats-total) {
+    padding-inline: 0;
+  }
+
+  .tagcloud a:has(.tag-stats-name) {
+    padding-inline: .5rem;
+  }
+}

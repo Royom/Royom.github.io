@@ -69,6 +69,7 @@
 
   
 <link rel="stylesheet" href="/css/reading.css">
+<link rel="stylesheet" href="/css/tag-stats.css">
 
 
 
@@ -214,7 +215,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          509 字
+          564 字
         
       </span>
     
@@ -276,6 +277,8 @@
               <div class="markdown-body">
                 
     
+    
+    
       
       
         <details class="mobile-toc">
@@ -286,7 +289,7 @@
         </details>
       
     
-  
+    
                 <p>这个博客记录我的论文阅读、代码实践和研究想法。目前主要关注 Agent 的
 Token 效率，也保留了此前在 LLM 推理系统和幻觉研究上的笔记。</p>
 <h2 id="agent-效率完成一个任务需要多少成本">Agent
@@ -298,6 +301,9 @@ Token，还包括整条任务轨迹中的上下文读取、工具调用、重复
 检索、压缩与复用</a>：从技能的组织和检索入手，整理按需加载、文本压缩与经验复用的方法。</li>
 <li><a
 href="/2026/08/12/Agent%20Token%20Efficiency2/">上下文管理与任务总成本</a>：继续看活动上下文、历史信息恢复、缓存复用和推理预算，以及这些方法对任务成功率的影响。</li>
+<li><a
+href="/2026/09/23/深入TokenPilot-Cache-Efficient-Context-Management-for-LLM-Agents/">TokenPilot
+精读</a>：上下文变短了，为什么费用反而可能升高？结合前缀缓存算一遍。</li>
 </ul>
 <p>想先建立整体认识，可以从第二篇开头的目标与指标读起；更关心 Skill
 工程实现，可以从第一篇开始。</p>
@@ -307,7 +313,8 @@ href="/2026/08/12/Agent%20Token%20Efficiency2/">上下文管理与任务总成�
 管理、树结构推理和 CPU-GPU 协同。</p>
 <ul>
 <li><a href="/2025/01/25/vllm入门/">vLLM
-入门记录</a>：跑例程、看调度和缓存管理，再尝试动手修改。</li>
+入门记录</a>：跑例程、看调度和缓存管理，再尝试动手修改。想看开关缓存后的耗时对比，可以直接跳到<a
+href="/2025/01/25/vllm入门/#offline">前缀缓存性能实验</a>。</li>
 <li><a
 href="/2024/12/23/DeFT：使用Flash树注意力进行解码，以实现高效的树结构LLM推理/">DeFT：树结构推理与
 KV Cache 复用</a>：理解共享前缀、注意力计算与 IO 之间的关系。</li>
@@ -708,6 +715,10 @@ href="/archives/">归档</a>中按时间浏览。</p>
   <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
 
 
+
+
+  
+<script src="/js/reading.js"></script>
 
 
 

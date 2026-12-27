@@ -84,6 +84,7 @@
 
   
 <link rel="stylesheet" href="/css/reading.css">
+<link rel="stylesheet" href="/css/tag-stats.css">
 
 
 
@@ -299,6 +300,22 @@
               <div class="markdown-body">
                 
     
+    
+      <div class="reading-meta">
+        
+          <div class="reading-status" role="group" aria-label="笔记状态">
+            <span>📖 泛读</span><span>🧪 实践</span>
+          </div>
+        
+        
+          <nav class="reading-links" aria-label="重点段落">
+            <span>直达</span>
+            <a href="#%E4%B8%89skill-%E8%B7%AF%E7%94%B1%E4%B8%8E%E6%8C%89%E9%9C%80%E6%A3%80%E7%B4%A2">技能检索</a><a href="#%E5%9B%9Bskill-%E6%96%87%E6%9C%AC%E5%8E%8B%E7%BC%A9%E4%B8%8E%E6%8E%A5%E5%8F%A3%E7%BC%96%E8%AF%91">技能压缩</a><a href="#%E5%AE%9E%E8%AF%81%E6%8E%A2%E7%B4%A2%E5%8D%83%E9%A2%98%E6%8A%80%E8%83%BD%E7%BB%84%E5%90%88%E9%A2%91%E6%AC%A1">千题统计</a><a href="#%E5%85%ADskill-%E8%87%AA%E7%94%9F%E6%88%90%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%97%B6%E9%80%82%E5%BA%94">技能自生成</a>
+          </nav>
+        
+      </div>
+    
+    
       
       
         <details class="mobile-toc">
@@ -320,7 +337,7 @@ SkillsVote：技能全生命周期治理</span></a></li></ol></li></ol></nav>
         </details>
       
     
-  
+    
                 <p>系列阅读：<a href="/reading-guide/">博客导读</a> · <a
 href="/2026/08/12/Agent%20Token%20Efficiency2/">上下文管理与任务总成本</a></p>
 <h1 id="一skill-结构与-harness-engineering">一、Skill 结构与 Harness
@@ -329,7 +346,7 @@ Engineering</h1>
 <p>Skill（技能）可以理解为一组可复用的指令、脚本和执行约束。为了避免每次都把完整内容放进上下文，Agent
 通常只先暴露名称和简介，选中后再加载正文或参考文件，即<strong>渐进式披露（Progressive
 Disclosure）</strong>和延迟加载。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260621215824627.png" srcset="/img/loading.gif" lazyload class="" title="Skill 的结构与渐进式披露" alt="Skill 的结构与渐进式披露">
+<img width="1254" height="529" style="--post-image-ratio:1254/529;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260621215824627.png" srcset="/img/loading.gif" lazyload class="" title="Skill 的结构与渐进式披露" alt="Skill 的结构与渐进式披露">
 <h2 id="harness-对-agent-行为的影响">1.2 Harness 对 Agent
 行为的影响</h2>
 <blockquote>
@@ -435,7 +452,7 @@ Scale</strong>（arXiv: 2603.22455）</p>
 <p>在大规模且高度相似的技能池中，只依赖名称和短摘要，往往无法区分实现细节相近的技能。SkillRouter
 的主要发现是：<strong>技能全文中的代码、约束和操作细节也能提供路由信号</strong>，因此可以在离线阶段利用全文训练检索器，同时保持在线检索的开销可控。</p>
 <h3 id="训练与推理流程">训练与推理流程</h3>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260623165825017.png" srcset="/img/loading.gif" lazyload class="" title="Skill 路由方法的训练与推理流程" alt="Skill 路由方法的训练与推理流程">
+<img width="1034" height="665" style="--post-image-ratio:1034/665;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260623165825017.png" srcset="/img/loading.gif" lazyload class="" title="Skill 路由方法的训练与推理流程" alt="Skill 路由方法的训练与推理流程">
 <ol type="1">
 <li><strong>离线训练</strong>：
 <ul>
@@ -462,7 +479,7 @@ class="math inline">\(k\)</span>，而是根据任务决定技能数量。它包
 Planner 学习要取哪些技能、取多少；Set-aware Renderer
 再根据已选集合调整描述。这样可以减少简单任务中的冗余，也避免复杂任务因固定
 <span class="math inline">\(k\)</span> 过小而漏掉必要技能。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260624125716119.png" srcset="/img/loading.gif" lazyload class="" title="SkillsInjector：规划与构造技能上下文" alt="SkillsInjector：规划与构造技能上下文">
+<img width="1698" height="932" style="--post-image-ratio:1698/932;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260624125716119.png" srcset="/img/loading.gif" lazyload class="" title="SkillsInjector：规划与构造技能上下文" alt="SkillsInjector：规划与构造技能上下文">
 <h2 id="autotool利用工具惯性减少-llm-路由">3.3
 AutoTool：利用工具惯性减少 LLM 路由</h2>
 <blockquote>
@@ -524,7 +541,7 @@ Runtime Interfaces</strong>（arXiv: 2605.15215）</p>
 <p><strong>核心思路：</strong> SkillSmith 在离线阶段分析自然语言
 Skill，并生成较短的运行时接口，把部分步骤控制和边界检查移到 Harness
 中，减少无关内容进入 prompt。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731134833658.png" srcset="/img/loading.gif" lazyload class="" title="SkillSmith 的离线编译与运行时接口" alt="SkillSmith 的离线编译与运行时接口">
+<img width="1362" height="475" style="--post-image-ratio:1362/475;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731134833658.png" srcset="/img/loading.gif" lazyload class="" title="SkillSmith 的离线编译与运行时接口" alt="SkillSmith 的离线编译与运行时接口">
 <h3 id="编译与执行">编译与执行</h3>
 <ul>
 <li><strong>分析与分类</strong>：从 Skill
@@ -534,7 +551,7 @@ Skill，并生成较短的运行时接口，把部分步骤控制和边界检查
 <li><strong>运行时拦截</strong>：由框架检查调用条件和参数，避免每次都让模型重新解释整份
 Skill。</li>
 </ul>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731161811953.png" srcset="/img/loading.gif" lazyload class="" title="SkillSmith 的编译和执行流程" alt="SkillSmith 的编译和执行流程">
+<img width="1245" height="771" style="--post-image-ratio:1245/771;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731161811953.png" srcset="/img/loading.gif" lazyload class="" title="SkillSmith 的编译和执行流程" alt="SkillSmith 的编译和执行流程">
 <p>论文报告求解阶段 Token 减少 <strong>57.44%</strong>、思考轮数减少
 <strong>42.99%</strong>、运行时间减少
 <strong>50.57%</strong>。这些收益依赖编译器正确提取边界，因此接口生成本身仍要验证。</p>
@@ -703,7 +720,7 @@ Agents</strong>（arXiv: 2602.20867）</p>
 <p><span class="math display">\[
 \text{发现（Discovery）}\longrightarrow\text{实践（Practice）}\longrightarrow\text{蒸馏（Distill）}\longrightarrow\text{存储（Store）}\longrightarrow\text{检索与组合（Retrieve）}\longrightarrow\text{执行（Execute）}\longrightarrow\text{评估与更新（Update）}
 \]</span></p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260727161631519.png" srcset="/img/loading.gif" lazyload class="" title="技能的创建、检索与维护" alt="技能的创建、检索与维护">
+<img width="1840" height="627" style="--post-image-ratio:1840/627;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260727161631519.png" srcset="/img/loading.gif" lazyload class="" title="技能的创建、检索与维护" alt="技能的创建、检索与维护">
 <h3 id="自生成技能的退化">自生成技能的退化</h3>
 <p>综述引用的基准结果显示：</p>
 <ul>
@@ -711,7 +728,7 @@ Agents</strong>（arXiv: 2602.20867）</p>
 <li>自生成技能平均比无技能基线低 <strong>1.3 个百分点</strong>。</li>
 </ul>
 <p>原因之一是模型可能把错误或过于局部的启发式写进技能。这里的结论不是“自生成一定无效”，而是生成后仍需要可执行验证、适用范围检查和版本管理。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260727161334933.png" srcset="/img/loading.gif" lazyload class="" title="人工技能与自生成技能的效果对比" alt="人工技能与自生成技能的效果对比">
+<img width="1452" height="455" style="--post-image-ratio:1452/455;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260727161334933.png" srcset="/img/loading.gif" lazyload class="" title="人工技能与自生成技能的效果对比" alt="人工技能与自生成技能的效果对比">
 <h2 id="skills-on-the-flyskilltta测试时合成临时技能">6.2 Skills on the
 Fly（SkillTTA）：测试时合成临时技能</h2>
 <blockquote>
@@ -733,15 +750,15 @@ API 或评测约束；</li>
 <blockquote>
 <p><strong>基础流程：</strong></p>
 </blockquote>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731170305288.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 的基础运行流程" alt="SkillTTA 的基础运行流程">
+<img width="1097" height="676" style="--post-image-ratio:1097/676;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731170305288.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 的基础运行流程" alt="SkillTTA 的基础运行流程">
 <blockquote>
 <p><strong>加入元提示优化（MPO）后：</strong></p>
 </blockquote>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260803161329959.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 加入元提示优化后的流程" alt="SkillTTA 加入元提示优化后的流程">
+<img width="1450" height="825" style="--post-image-ratio:1450/825;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260803161329959.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 加入元提示优化后的流程" alt="SkillTTA 加入元提示优化后的流程">
 <blockquote>
 <p><strong>按任务类型限定槽位：</strong></p>
 </blockquote>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260803161401708.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 按任务类型限定技能槽位" alt="SkillTTA 按任务类型限定技能槽位">
+<img width="1457" height="905" style="--post-image-ratio:1457/905;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260803161401708.png" srcset="/img/loading.gif" lazyload class="" title="SkillTTA 按任务类型限定技能槽位" alt="SkillTTA 按任务类型限定技能槽位">
 <h3 id="评测结论">评测结论</h3>
 <ul>
 <li>评测覆盖 SpreadsheetBench、ALFWorld、BigCodeBench 和 WebShop；</li>
@@ -757,7 +774,7 @@ Co-Evolving Skills</strong>（arXiv: 2607.22529）</p>
 </blockquote>
 <p>Skill Self-Play
 由出题器、求解器和技能控制器组成，目的是在任务多样性和可验证性之间取得平衡。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260729161514787.png" srcset="/img/loading.gif" lazyload class="" title="Skill Self-Play 的整体框架" alt="Skill Self-Play 的整体框架">
+<img width="1509" height="888" style="--post-image-ratio:1509/888;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260729161514787.png" srcset="/img/loading.gif" lazyload class="" title="Skill Self-Play 的整体框架" alt="Skill Self-Play 的整体框架">
 <ol type="1">
 <li><strong>双流生成（Dual-Stream Generation）</strong>：
 <ul>
@@ -778,7 +795,7 @@ Co-Evolving Skills</strong>（arXiv: 2607.22529）</p>
 <li><strong>Induce</strong>：从开放探索产生的新任务中归纳技能。</li>
 </ul></li>
 </ol>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260729174914467.png" srcset="/img/loading.gif" lazyload class="" title="Skill Self-Play 的技能更新流程" alt="Skill Self-Play 的技能更新流程">
+<img width="1649" height="711" style="--post-image-ratio:1649/711;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260729174914467.png" srcset="/img/loading.gif" lazyload class="" title="Skill Self-Play 的技能更新流程" alt="Skill Self-Play 的技能更新流程">
 <h2 id="skillmoo多目标优化技能组合">6.4
 SkillMOO：多目标优化技能组合</h2>
 <blockquote>
@@ -788,7 +805,7 @@ Software Engineering</strong>（arXiv: 2604.09297）</p>
 <p>SkillMOO 同时考虑任务通过率、Token 成本和运行时间。求解 Agent
 负责评测技能组合，优化 Agent 根据失败分析提出修改，再通过 NSGA-II
 保留不同取舍下的帕累托候选。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731124357904.png" srcset="/img/loading.gif" lazyload class="" title="SkillMOO 的多目标优化框架" alt="SkillMOO 的多目标优化框架">
+<img width="992" height="603" style="--post-image-ratio:992/603;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731124357904.png" srcset="/img/loading.gif" lazyload class="" title="SkillMOO 的多目标优化框架" alt="SkillMOO 的多目标优化框架">
 <p><strong>对 38 次有效修改的统计：</strong></p>
 <ul>
 <li><strong>移除技能（16
@@ -807,7 +824,7 @@ Collection, Recommendation to Evolution</strong>（arXiv:
 <p>SkillsVote
 把开放技能库的管理分为收集与画像、任务前推荐、执行后归因和证据约束的更新。它不是把成功轨迹直接写回技能库，而是先区分收益来自技能、Agent
 自主探索还是环境，再只保留有验证依据的可复用发现。</p>
-<img src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731205412157.png" srcset="/img/loading.gif" lazyload class="" title="SkillsVote 的技能生命周期治理" alt="SkillsVote 的技能生命周期治理">
+<img width="1578" height="936" style="--post-image-ratio:1578/936;" src="/2026/07/13/Agent%20Token%20Efficiency/image-20260731205412157.png" srcset="/img/loading.gif" lazyload class="" title="SkillsVote 的技能生命周期治理" alt="SkillsVote 的技能生命周期治理">
 <hr />
 
                 
@@ -1199,6 +1216,10 @@ Collection, Recommendation to Evolution</strong>（arXiv:
   <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
 
 
+
+
+  
+<script src="/js/reading.js"></script>
 
 
 
